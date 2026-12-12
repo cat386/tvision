@@ -5,13 +5,10 @@
 /*---------------------------------------------------------------------*/
 /*                                                                     */
 /* This Turbo Vision application uses forms to enter and edit data     */
-/* in a collection. Two data files, PHONENUM.F16 and PARTS.F16, are    */
-/* provided and can be loaded using this application's File|Open menu. */
-/* (PHONENUM.F32 and PARTS.F32 are used for the 32 bit version of      */
-/*  TVFORMS)                                                           */
+/* in a collection. Open phonenum.f32 or parts.f32 from File|Open.     */
 /*                                                                     */
-/* The .F16 or .F32 files were created by GENFORMS.MAK, which compiles */
-/* and runs GENFORM.CPP. You can create additional data files by       */
+/* CMake runs genphone and genparts to create these files. You can     */
+/* create additional data files by                                    */
 /* copying and modifying GENPARTS.H or GENPHONE.H and then             */
 /* incorporating your new header into GENFORM.CPP.                     */
 /*                                                                     */
@@ -74,11 +71,7 @@ __link( RMemo )
 #include "listdlg.h"
 #endif // __LISTDLG_H
 
-#if defined( __FLAT__ )
 #define FORM_WILDCARD "*.f32"
-#else
-#define FORM_WILDCARD "*.f16"
-#endif
 
 const int MAXSIZE = 150;
 

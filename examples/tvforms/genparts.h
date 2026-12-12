@@ -11,7 +11,7 @@
  *
  */
 
-// Use GENFORMS.MAK to generate data files for TVFORMS demo
+// The genparts target generates this data for the TVFORMS demo.
 // (this file is used in GENFORM.CPP).
 
 #if !defined( __GENPARTS_H )
@@ -44,11 +44,7 @@ __link( RButton )
 #include "fields.h"
 #endif  // __FIELDS_H
 
-#if defined( __FLAT__ )
 #define FORM_EXTENSION "f32"
-#else
-#define FORM_EXTENSION "f16"
-#endif
 
 const char rezFileName[] = "parts." FORM_EXTENSION;
 

@@ -35,9 +35,6 @@ class TSpan
 {
 public:
 
-    // These are defined inline because otherwise they trigger
-    // a bug in Borland C++ when T is const.
-
     constexpr TSpan() noexcept :
         ptr(0),
         len(0)
@@ -50,7 +47,6 @@ public:
     {
     }
 
-#if !defined(__BORLANDC__)
     constexpr TSpan(decltype(nullptr)) noexcept :
         TSpan()
     {
@@ -61,7 +57,6 @@ public:
         TSpan(array, N)
     {
     }
-#endif
 
 #if !defined(TVISION_NO_STL) && __cplusplus >= 202002L
     constexpr TSpan(std::span<T> s) noexcept :

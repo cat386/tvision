@@ -1,6 +1,3 @@
-#ifdef __BORLANDC__
-#include <mem.h>
-#else
 
 #ifndef TVISION_COMPAT_MEM_H
 #define TVISION_COMPAT_MEM_H
@@ -21,5 +18,3 @@ inline void movmem(const void *src, void *dest, unsigned length) noexcept
 }
 
 #endif // TVISION_COMPAT_MEM_H
-
-#endif // __BORLANDC__

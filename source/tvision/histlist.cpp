@@ -112,11 +112,7 @@ void deleteString() noexcept
 {
     size_t len = curRec->len;
     HistRec *n = next( curRec );
-#if !defined(__FLAT__)
-    movmem( n, curRec, size_t( (char *)lastRec - (char *)n ) );
-#else
     memcpy( curRec, n, size_t( (char *)lastRec - (char *)n ) );
-#endif
     lastRec = backup( lastRec, len );
 }
 
@@ -128,11 +124,7 @@ void insertString( uchar id, TStringView str ) noexcept
         ushort firstLen = historyBlock->len;
         HistRec *dst = historyBlock;
         HistRec *src = next( historyBlock );
-#if !defined(__FLAT__)
-        movmem( src, dst,  size_t( (char *)lastRec - (char *)src ) );
-#else
         memcpy( dst, src,  size_t( (char *)lastRec - (char *)src ) );
-#endif
         lastRec = backup( lastRec, firstLen );
         }
     new( lastRec ) HistRec( id, str );

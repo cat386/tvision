@@ -10,20 +10,6 @@
 #ifndef TVISION_COLORS_H
 #define TVISION_COLORS_H
 
-#if defined( __BORLANDC__ )
-
-// A BIOS color attribute byte. The lower four bits represent the foreground
-// color and the higher four bits the background color. Depending on the video
-// adapter configuration, the highest-order bit may represent either the
-// background color intensity or the blink attribute.
-
-typedef uchar TColorAttr;
-
-// A pair of color attributes.
-
-typedef ushort TAttrPair;
-
-#else
 
 /*-------------------------------------------------------------------------*/
 /*                                                                         */
@@ -850,6 +836,5 @@ constexpr TAttrPair TColorAttr::operator<<(int shift) const noexcept
     return uchar(*this) << shift;
 }
 
-#endif // __BORLANDC__
 
 #endif // TVISION_COLORS_H

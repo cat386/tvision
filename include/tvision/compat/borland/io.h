@@ -1,6 +1,3 @@
-#ifdef __BORLANDC__
-#include <io.h>
-#else
 
 #ifdef TVISION_COMPAT_IO_INCNEXT
 #undef TVISION_COMPAT_IO_INCNEXT
@@ -41,5 +38,3 @@ inline off_t filelength( int fd ) noexcept
 #endif // !_MSC_VER && !__MINGW32__ && !_WIN32
 
 #endif // TVISION_COMPAT_IO_H
-
-#endif // __BORLANDC__

@@ -1,7 +1,7 @@
 #ifndef TVISION_COMPAT_WINDOWS_H
 #define TVISION_COMPAT_WINDOWS_H
 
-#if defined(__BORLANDC__) || defined(_WIN32)
+#if defined(_WIN32)
 
 #ifndef NOMINMAX
     #define NOMINMAX
@@ -346,7 +346,7 @@ typedef struct _CONSOLE_CURSOR_INFO {
 
 } // extern "C"
 
-#endif // __BORLANDC__ || _WIN32
+#endif // _WIN32
 
 // Flags that are often missing from outdated headers.
 

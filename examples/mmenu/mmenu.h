@@ -8,9 +8,6 @@
  *   TMultiMenu         New object derived from TMenuBar to support    *
  *                      dynamic changing of menus.                     *
  *                                                                     *
- *   TMenuItem& operator+( TMenuItem& one, TMenuItem& two )            *
- *                      Operator that links two TMenuItems together    *
- *                                                                     *
  ***********************************************************************
  *                                                                     *
  * This code was written by Borland Technical Support.                 *

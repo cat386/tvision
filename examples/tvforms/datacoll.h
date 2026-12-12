@@ -28,8 +28,7 @@
 enum KeyTypes {stringKey, longIntKey};
 
 // WARNING: This collection can only be used with trivial types.
-// It uses malloc/free for item allocations in order to bypass the
-// safety pool when building with Borland C++.
+// Items are allocated with malloc and released with free.
 
 class TDataCollection : public TStringCollection
 {

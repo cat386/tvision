@@ -37,9 +37,7 @@
 #include <dos.h>
 #endif  // __DOS_H
 
-#ifndef __BORLANDC__
 #define register
-#endif
 
 const ushort firstKeys[] =
 {
@@ -116,36 +114,6 @@ ushort defEditorDialog( int, ... );
 
 ushort scanKeyMap( const void *keyMap, ushort keyCode )
 {
-#if !defined(__FLAT__)
-asm {
-    PUSH DS
-    LDS SI,keyMap
-    MOV DX,keyCode
-    CLD
-    LODSW
-    MOV CX,AX
-    }
-__1:
-asm {
-    LODSW
-    MOV BX,AX
-    LODSW
-    CMP BL,DL
-    JNE __3
-    OR  BH,BH
-    JE  __4
-    CMP BH,DH
-    JE  __4
-    }
-__3:
-asm {
-    LOOP    __1
-    XOR AX,AX
-    }
-__4:
-asm POP DS
-    return _AX;
-#else
     register ushort *kM = (ushort *)keyMap;
     uchar codeLow = keyCode & 0xff;
     uchar codeHi  = keyCode >> 8;
@@ -163,7 +131,6 @@ asm POP DS
             return command;
     };
     return 0;
-#endif
 }
 
 #pragma warn .asc

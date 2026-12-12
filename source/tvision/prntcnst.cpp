@@ -17,11 +17,7 @@
 #include <iostream.h>
 #include <iomanip.h>
 
-#ifdef __BORLANDC__
-typedef long fmtflags;
-#else
 typedef ios::fmtflags fmtflags;
-#endif
 
 struct TConstant
 {
@@ -94,25 +90,16 @@ static const TConstant keyCodes[] =
 
 static const TConstant controlKeyStateFlags[] =
 {
-#if !defined( __FLAT__ )
-    NM(kbLeftShift),
-    NM(kbRightShift),
-    NM(kbCtrlShift),
-    NM(kbAltShift),
-#else
     NM(kbShift),
     NM(kbScrollState),
     NM(kbLeftCtrl),
     NM(kbRightCtrl),
     NM(kbLeftAlt),
     NM(kbRightAlt),
-#endif
     NM(kbNumState),
     NM(kbCapsState),
     NM(kbInsState),
-#if defined( __FLAT__ )
     NM(kbEnhanced),
-#endif
     NM(kbPaste),
     NMEND(),
 };

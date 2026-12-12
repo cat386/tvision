@@ -69,22 +69,13 @@
 #include <assert.h>
 #endif  // __ASSERT_H
 
-#ifdef __FLAT__
 #define _HUGE
-#else
-#define _HUGE huge
-#endif
 
 // ios::open_mode and ios::seek_dir are deprecated in modern C++ and are
 // incompatible with the implementation-defined equivalents ios::openmode
 // and ios::seekdir. We simply redirect to the appropiate type on each platform.
-#ifdef __BORLANDC__
-    typedef ios::open_mode openmode;
-    typedef ios::seek_dir seekdir;
-#else
     typedef ios::openmode openmode;
     typedef ios::seekdir seekdir;
-#endif
 
 const uchar nullStringLen = UCHAR_MAX;
 
@@ -223,18 +214,12 @@ int pstream::eof() const noexcept
 int pstream::fail() const noexcept
 {
     return state & (ios::failbit | ios::badbit
-#ifdef __BORLANDC__
-        | ios::hardfail
-#endif
     );
 }
 
 int pstream::bad() const noexcept
 {
     return state & (ios::badbit
-#ifdef __BORLANDC__
-        | ios::hardfail
-#endif
     );
 }
 
@@ -246,9 +231,6 @@ int pstream::good() const noexcept
 void pstream::clear( int i ) noexcept
 {
     state = (i & 0xFF)
-#ifdef __BORLANDC__
-        | (state & ios::hardfail)
-#endif
     ;
 }
 
@@ -318,32 +300,20 @@ ipstream::~ipstream()
 
 streampos ipstream::tellg()
 {
-#ifdef __BORLANDC__
-    return bp->seekoff( 0, ios::cur, ios::in );
-#else
     return bp->pubseekoff( 0, ios::cur, ios::in );
-#endif
 }
 
 ipstream& ipstream::seekg( streampos pos )
 {
     objs.removeAll();
-#ifdef __BORLANDC__
-    bp->seekoff( pos, ios::beg );
-#else
     bp->pubseekoff( pos, ios::beg );
-#endif
     return *this;
 }
 
 ipstream& ipstream::seekg( streamoff off, pstream::seekdir dir )
 {
     objs.removeAll();
-#ifdef __BORLANDC__
-    bp->seekoff( off, ::seekdir(dir) );
-#else
     bp->pubseekoff( off, ::seekdir(dir) );
-#endif
     return *this;
 }
 
@@ -563,41 +533,25 @@ opstream::~opstream()
 opstream& opstream::seekp( streampos pos )
 {
     objs->freeAll();
-#ifdef __BORLANDC__
-    bp->seekoff( pos, ios::beg );
-#else
     bp->pubseekoff( pos, ios::beg );
-#endif
     return *this;
 }
 
 opstream& opstream::seekp( streamoff pos, pstream::seekdir dir )
 {
     objs->freeAll();
-#ifdef __BORLANDC__
-    bp->seekoff( pos, ::seekdir(dir) );
-#else
     bp->pubseekoff( pos, ::seekdir(dir) );
-#endif
     return *this;
 }
 
 streampos opstream::tellp()
 {
-#ifdef __BORLANDC__
-    return bp->seekoff( 0, ios::cur, ios::out );
-#else
     return bp->pubseekoff( 0, ios::cur, ios::out );
-#endif
 }
 
 opstream& opstream::flush()
 {
-#ifdef __BORLANDC__
-    bp->sync();
-#else
     bp->pubsync();
-#endif
     return *this;
 }
 

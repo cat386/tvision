@@ -1,7 +1,6 @@
 # Turbo Vision sources.
 
 file(GLOB_RECURSE TVSOURCE "${CMAKE_CURRENT_LIST_DIR}/*/*.cpp")
-list(REMOVE_ITEM TVSOURCE "${CMAKE_CURRENT_LIST_DIR}/tvision/geninc.cpp")
 
 add_library(${PROJECT_NAME} STATIC ${TVSOURCE})
 add_library(${PROJECT_NAME}::${PROJECT_NAME} ALIAS ${PROJECT_NAME})
@@ -146,7 +145,7 @@ if (NOT WIN32)
     endif()
 endif()
 
-tv_set_output_dir(${PROJECT_NAME})
+tv_set_output_dir(${PROJECT_NAME} lib)
 
 # allow CMAKE_INSTALL_PREFIX to decide final install position
 #

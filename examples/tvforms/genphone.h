@@ -11,7 +11,7 @@
  *
  */
 
-// Use GENFORMS.MAK to generate data files for TVFORMS demo
+// The genphone target generates this data for the TVFORMS demo.
 // (this file is used in GENFORM.CPP).
 
 #if !defined( __GENPHONE_H )
@@ -54,11 +54,7 @@ __link( RFrame )
 #include <string.h>
 #endif  // _STRING_H
 
-#if defined( __FLAT__ )
 #define FORM_EXTENSION "f32"
-#else
-#define FORM_EXTENSION "f16"
-#endif
 
 const char rezFileName[] = "phonenum." FORM_EXTENSION;
 

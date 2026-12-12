@@ -11,8 +11,8 @@
 /*                                                                       */
 /*    Refer to DEMOHELP.TXT for an example of a help source file.        */
 /*                                                                       */
-/*    This program takes a help script and produces a help file (.H16    */
-/*    or .H32) and a help context file (.H).  The format for the help    */
+/*    This program takes a help script and produces a help file (.H32)  */
+/*    and a help context file (.H). The format for the help              */
 /*    file is very simple.  Each context is given a symbolic name        */
 /*    (i.e FileOpen) which is then put in the context file (i.e.         */
 /*    hcFileOpen).  The text following the topic line is put into the    */
@@ -50,10 +50,7 @@
 /*        hcOpenFile  = 4;                                               */
 /*        hcFFileOpen = 5;                                               */
 /*                                                                       */
-/*    When building helpfiles for 16-bit programs, a topic should never  */
-/*    be assigned a number higher than 16379.  In 32-bit programs there  */
-/*    is no such limitation, but it is recommended that the numbers used */
-/*    be kept low for efficiency reasons.                                */
+/*    Keep topic numbers low to limit the size of the help index.        */
 /*                                                                       */
 /*    Cross references can be imbedded in the text of a help topic which */
 /*    allows the user to quickly access related topics.  The format for  */
@@ -154,13 +151,8 @@ char          line[MAXSTRSIZE] = "";
 Boolean       lineInBuffer = False;
 int           lineCount = 0;
 
-#ifdef __FLAT__
 #define HELPFILE_EXT ".h32"
 #define TARGET "(32 bit)"
-#else
-#define HELPFILE_EXT ".h16"
-#define TARGET "(16 bit)"
-#endif
 
 
 //======================= File Management ===============================//

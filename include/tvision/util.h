@@ -101,13 +101,7 @@ void printMouseButtonState(ostream _FAR &, ushort buttonState);
 void printMouseWheelState(ostream _FAR &, ushort wheelState);
 void printMouseEventFlags(ostream _FAR &, ushort eventFlags);
 
-#if defined( __BORLANDC__ )
-
-int snprintf( char _FAR *buffer, size_t size, const char _FAR *format, ... );
-int vsnprintf( char _FAR *buffer, size_t size, const char _FAR *format,
-               void _FAR *arglist );
-
-#elif !defined( _WIN32 )
+#if !defined( _WIN32 )
 
 int stricmp( const char *s1, const char *s2 ) noexcept;
 int strnicmp( const char *s1, const char *s2, size_t maxlen ) noexcept;
@@ -116,6 +110,6 @@ char *itoa( int value, char *buffer, int radix ) noexcept;
 char *ltoa( long value, char *buffer, int radix ) noexcept;
 char *ultoa( ulong value, char *buffer, int radix ) noexcept;
 
-#endif // __BORLANDC__
+#endif
 
 #endif  // __UTIL_H

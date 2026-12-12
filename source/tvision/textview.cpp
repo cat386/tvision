@@ -42,7 +42,6 @@ int TTextDevice::overflow( int c )
     return 1;
 }
 
-#if !defined( __BORLANDC__ )
 // The 'xsputn' method in modern STL is the equivalent of 'do_sputn' in
 // Borland's RTL. We must invoke 'do_sputn' here in order to replicate
 // the original behaviour. Otherwise, the default 'xsputn' will fall back on
@@ -52,7 +51,6 @@ std::streamsize TTextDevice::xsputn(const char *s, std::streamsize count)
 {
     return (std::streamsize) do_sputn(s, (int) count);
 }
-#endif
 
 TTerminal::TTerminal( const TRect& bounds,
                       TScrollBar *aHScrollBar,
@@ -102,16 +100,12 @@ Boolean TTerminal::canInsert( ushort amount )
 static void discardPossiblyTruncatedCharsAtEnd( const char (&s)[256],
                                                 size_t &sLen )
 {
-#if !defined( __BORLANDC__ )
     if( sLen == sizeof(s) )
         {
         sLen = 0;
         while( sLen < sizeof(s) - (maxCharSize - 1) )
             sLen += TText::next( TStringView( &s[sLen], sizeof(s) - sLen ) );
         }
-#else
-    (void) s, (void) sLen;
-#endif
 }
 
 void TTerminal::draw()

@@ -34,11 +34,7 @@ class TProtectedStream : public fstream
 
 public:
 
-#ifdef __BORLANDC__
-    typedef ios::open_mode openmode;
-#else
     typedef ios::openmode openmode;
-#endif
 
     TProtectedStream( const char *aFileName, openmode aMode );
 

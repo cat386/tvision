@@ -18,9 +18,6 @@
 #define Uses_THardwareInfo
 #include <tvision/tv.h>
 
-#if !defined( __FLAT__ )
-#error The 16-bit version of this file is in TVCURSOR.ASM
-#else
 
 static int decideCaretSize(TView *p)
 {
@@ -73,5 +70,3 @@ void TView::resetCursor()
         THardwareInfo::setCaretPosition(x, y);
     THardwareInfo::setCaretSize(caretSize);
 }
-
-#endif // __FLAT__

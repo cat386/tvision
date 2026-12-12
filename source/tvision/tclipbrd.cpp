@@ -25,10 +25,8 @@ TClipboard::~TClipboard()
 
 void TClipboard::setText(TStringView text) noexcept
 {
-#ifdef __FLAT__
     if (THardwareInfo::setClipboardText(text))
         return;
-#endif
     delete[] localText;
     localText = newStr(text);
     localTextLength = localText ? text.size() : 0;
@@ -36,9 +34,7 @@ void TClipboard::setText(TStringView text) noexcept
 
 void TClipboard::requestText() noexcept
 {
-#ifdef __FLAT__
     if (THardwareInfo::requestClipboardText(TEventQueue::setPasteText))
         return;
-#endif
     TEventQueue::setPasteText(TStringView(localText, localTextLength));
 }

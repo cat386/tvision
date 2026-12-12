@@ -29,9 +29,6 @@
     All Rights Reserved.
 */
 
-#ifdef __BORLANDC__
-#include <_defs.h>
-#else
 
 #ifndef TVISION_COMPAT__DEFS_H
 #define TVISION_COMPAT__DEFS_H
@@ -40,5 +37,3 @@
 #define _Cdecl      _RTLENTRY
 
 #endif // TVISION_COMPAT__DEFS_H
-
-#endif // __BORLANDC__

@@ -17,22 +17,15 @@
 #define __TTYPES_H
 
 #if !defined(_NEAR)
-#define _NEAR near
+#define _NEAR
 #endif
 
 #include <tvision/compat/borland/_defs.h>
 
-#if defined( __BORLANDC__ )
-#define I   asm
-#endif
 
 
-#if defined( __BORLANDC__ )
-enum Boolean { False, True };
-#else
 typedef bool Boolean;
 enum { False, True };
-#endif
 
 typedef unsigned short ushort;
 typedef unsigned char uchar;
@@ -41,27 +34,11 @@ typedef unsigned long ulong;
 
 #include <stddef.h>
 
-#if !defined( __BORLANDC__ )
 #include <stdint.h>
-#else
-typedef char int8_t;
-typedef short int16_t;
-typedef long int32_t;
-typedef uchar uint8_t;
-typedef ushort uint16_t;
-typedef ulong uint32_t;
-typedef long intptr_t;
-typedef ulong uintptr_t;
-#endif
 
 struct TScreenCell;
-#if defined( __BORLANDC__ )
-typedef uchar TColorAttr;
-typedef ushort TAttrPair;
-#else
 struct TColorAttr;
 class TAttrPair;
-#endif
 
 const char EOS = '\0';
 
@@ -112,9 +89,6 @@ const int ccNotFound = -1;
 
 extern const uchar specialChars[];
 
-#if !defined ( __FLAT__ )
-#define _genInt(i) __int__(i)
-#endif
 
 // Reserve future keywords
 #if __cplusplus < 201103L

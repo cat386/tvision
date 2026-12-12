@@ -1,6 +1,3 @@
-#ifdef __BORLANDC__
-#include <fstream.h>
-#else
 
 #ifndef TVISION_COMPAT_FSTREAM_H
 #define TVISION_COMPAT_FSTREAM_H
@@ -14,5 +11,3 @@ using std::ifstream;
 using std::ofstream;
 
 #endif // TVISION_COMPAT_FSTREAM_H
-
-#endif // __BORLANDC__

@@ -54,9 +54,6 @@
 #include <stdlib.h>
 #endif // __STDLIB_H
 
-#if defined( __FLAT__ ) && defined( __BORLANDC__)
-extern "C" char _FAR * _CType _FARFUNC strupr(char _FAR *__s);
-#endif
 
 
 TFileList::TFileList( const TRect& bounds,
@@ -104,9 +101,6 @@ void* TFileList::getKey( const char *s )
     else
         sR.attr = 0;
     strcpy( sR.name, s );
-#ifndef __FLAT__
-    strupr( sR.name );
-#endif
     return &sR;
 }
 
@@ -146,13 +140,6 @@ struct DirSearchRec : public TSearchRec
 void *DirSearchRec::operator new( size_t sz )
 {
     void *temp = ::operator new( sz );
-#ifdef __BORLANDC__ // Would work anyway, but it's unnecessary.
-    if( TVMemMgr::safetyPoolExhausted() )
-        {
-        delete temp;
-        temp = 0;
-        }
-#endif
     return temp;
 }
 
@@ -340,7 +327,7 @@ Boolean getHomeDir( char *drive, char *dir ) noexcept
         if (dir) strnzcpy( dir, homepath, MAXDIR );
         return True;
         }
-#elif !defined( __BORLANDC__ )
+#else
     const char *home = getenv( "HOME" );
     if( home )
         {
@@ -427,9 +414,6 @@ void fexpand( char *rpath, const char *relativeTo ) noexcept
         *p = '\\';
     squeeze( fn.dir );
     fnmerge( path, fn.drive, fn.dir, fn.file, fn.ext );
-#ifndef __FLAT__
-    strupr( path );
-#endif
     strnzcpy( rpath, path, MAXPATH );
 }
 

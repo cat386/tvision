@@ -26,19 +26,6 @@ typedef unsigned P_id_type;
 /*                                                                         */
 /* ------------------------------------------------------------------------*/
 
-#ifdef __DLL__
-#define _FAR   far
-#else
-#define _FAR
-#endif
-
-#if defined( __BORLANDC__ )
-#pragma warn -nst
-#pragma option -Vo-
-#endif
-#if defined( __BCOPT__ ) && !defined (__FLAT__)
-#pragma option -po-
-#endif
 
 #if !defined( __fLink_def )
 #define __fLink_def
@@ -283,12 +270,6 @@ private:
 #if defined( Uses_pstream ) && !defined( __pstream )
 #define __pstream
 
-#if defined( __BORLANDC__ )
-#pragma option -Vo-
-#endif
-#if defined( __BCOPT__ ) && !defined (__FLAT__)
-#pragma option -po-
-#endif
 
 class _FAR TStreamableTypes;
 
@@ -352,12 +333,6 @@ protected:
 #if defined( Uses_ipstream ) && !defined( __ipstream )
 #define __ipstream
 
-#if defined( __BORLANDC__ )
-#pragma option -Vo-
-#endif
-#if defined( __BCOPT__ ) && !defined (__FLAT__)
-#pragma option -po-
-#endif
 
 class _FAR TStreamableClass;
 
@@ -413,12 +388,6 @@ private:
 #if defined( Uses_opstream ) && !defined( __opstream )
 #define __opstream
 
-#if defined( __BORLANDC__ )
-#pragma option -Vo-
-#endif
-#if defined( __BCOPT__ ) && !defined (__FLAT__)
-#pragma option -po-
-#endif
 
 
 class _FAR TStreamableClass;
@@ -475,12 +444,6 @@ private:
 #if defined( Uses_iopstream ) && !defined( __iopstream )
 #define __iopstream
 
-#if defined( __BORLANDC__ )
-#pragma option -Vo-
-#endif
-#if defined( __BCOPT__ ) && !defined (__FLAT__)
-#pragma option -po-
-#endif
 
 class iopstream : public ipstream, public opstream
 {
@@ -513,12 +476,6 @@ protected:
 #include <tvision/compat/borland/fstream.h>
 #endif  // __FSTREAM_H
 
-#if defined( __BORLANDC__ )
-#pragma option -Vo-
-#endif
-#if defined( __BCOPT__ ) && !defined (__FLAT__)
-#pragma option -po-
-#endif
 
 class fpbase : virtual public pstream
 {
@@ -552,12 +509,6 @@ private:
 #if defined( Uses_ifpstream ) && !defined( __ifpstream )
 #define __ifpstream
 
-#if defined( __BORLANDC__ )
-#pragma option -Vo-
-#endif
-#if defined( __BCOPT__ ) && !defined (__FLAT__)
-#pragma option -po-
-#endif
 
 class ifpstream : public fpbase, public ipstream
 {
@@ -590,12 +541,6 @@ public:
 #if defined( Uses_ofpstream ) && !defined( __ofpstream )
 #define __ofpstream
 
-#if defined( __BORLANDC__ )
-#pragma option -Vo-
-#endif
-#if defined( __BCOPT__ ) && !defined (__FLAT__)
-#pragma option -po-
-#endif
 
 
 class ofpstream : public fpbase, public opstream
@@ -630,12 +575,6 @@ public:
 #if defined( Uses_fpstream ) && !defined( __fpstream )
 #define __fpstream
 
-#if defined( __BORLANDC__ )
-#pragma option -Vo-
-#endif
-#if defined( __BCOPT__ ) && !defined (__FLAT__)
-#pragma option -po-
-#endif
 
 class fpstream : public fpbase, public iopstream
 {
@@ -653,10 +592,3 @@ public:
 
 
 #endif  // Uses_fpstream
-
-#if defined( __BORLANDC__ )
-#pragma option -Vo.
-#endif
-#if defined( __BCOPT__ ) && !defined (__FLAT__)
-#pragma option -po.
-#endif

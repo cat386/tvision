@@ -13,9 +13,6 @@
  *
  */
 
-#ifdef __BORLANDC__
-#include <dir.h>
-#else
 
 #ifndef TVISION_COMPAT_DIR_H
 #define TVISION_COMPAT_DIR_H
@@ -72,5 +69,3 @@ int getdisk( void ) noexcept;
 int setdisk( int __drive ) noexcept;
 
 #endif // TVISION_COMPAT_DIR_H
-
-#endif // __BORLANDC__

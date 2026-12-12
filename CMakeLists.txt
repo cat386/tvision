@@ -15,6 +15,7 @@
 # * TV_BUILD_AVSCOLOR (default OFF) to build an AviSynth plugin for testing the
 #   terminal color quantization (Unix only).
 # * TV_BUILD_TESTS (default OFF) to build and run tests.
+# * TV_SPLIT_BUILD_OUTPUTS (default OFF) to place the library and examples in subdirectories.
 
 cmake_minimum_required (VERSION 3.5...3.30)
 if (CMAKE_VERSION VERSION_GREATER_EQUAL "3.13.0")
@@ -70,12 +71,27 @@ endfunction()
 
 set(TV_BINARY_DIR ${CMAKE_CURRENT_BINARY_DIR})
 
+option(TV_SPLIT_BUILD_OUTPUTS "Put the library and example binaries in lib and examples" OFF)
+
 function(tv_set_output_dir target)
-    # Place everything in the build directory, for ease of use.
+    set(output_dir "${TV_BINARY_DIR}")
+    if (TV_SPLIT_BUILD_OUTPUTS AND ARGC GREATER 1)
+        set(output_dir "${output_dir}/${ARGV1}")
+        # A CMake build directory used by the Windows builder represents one
+        # configuration. Avoid appending the generator's configuration again.
+        if (CMAKE_CONFIGURATION_TYPES AND NOT CMAKE_CONFIGURATION_TYPES MATCHES ";")
+            string(TOUPPER "${CMAKE_CONFIGURATION_TYPES}" config_upper)
+            set_target_properties(${target} PROPERTIES
+                ARCHIVE_OUTPUT_DIRECTORY_${config_upper} "${output_dir}"
+                LIBRARY_OUTPUT_DIRECTORY_${config_upper} "${output_dir}"
+                RUNTIME_OUTPUT_DIRECTORY_${config_upper} "${output_dir}"
+            )
+        endif()
+    endif()
     set_target_properties(${target} PROPERTIES
-        ARCHIVE_OUTPUT_DIRECTORY ${TV_BINARY_DIR}
-        LIBRARY_OUTPUT_DIRECTORY ${TV_BINARY_DIR}
-        RUNTIME_OUTPUT_DIRECTORY ${TV_BINARY_DIR}
+        ARCHIVE_OUTPUT_DIRECTORY "${output_dir}"
+        LIBRARY_OUTPUT_DIRECTORY "${output_dir}"
+        RUNTIME_OUTPUT_DIRECTORY "${output_dir}"
     )
 endfunction()
 

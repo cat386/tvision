@@ -31,7 +31,7 @@
 
 #include "gadgets.h"
 
-#if !defined( __BORLANDC__ ) && defined( _WIN32 )
+#if defined( _WIN32 )
 #include <tvision/compat/windows/windows.h>
 #include <psapi.h>
 #endif
@@ -72,38 +72,7 @@ uint32_t THeapView::heapSize()
 {
     ostrstream totalStr( heapStr, sizeof heapStr);
 
-#if defined( __BORLANDC__ )
-    // When using Borland C++, display the unused physical memory.
-#if !defined( __DPMI16__ ) && !defined( __DPMI32__ )
-    struct farheapinfo heap;
-#endif
-    uint32_t total = farcoreleft();
-
-    switch( heapcheck() )
-        {
-        case _HEAPEMPTY:
-            strcpy(heapStr, "     No heap");
-            total = -1;
-            break;
-
-        case _HEAPCORRUPT:
-            strcpy(heapStr, "Heap corrupt");
-            total = -2;
-            break;
-
-        case _HEAPOK:
-#if !defined( __DPMI16__ ) && !defined( __DPMI32__ )
-            heap.ptr = NULL;
-            while(farheapwalk(&heap) != _HEAPEND)
-                if(!heap.in_use)
-                    total += heap.size;
-#endif
-            totalStr << setw(12) << total << ends;
-            break;
-        }
-
-    return(total);
-#elif defined( __GLIBC__ ) && !defined( __UCLIBC__ ) && !defined( __MUSL__ )
+#if defined( __GLIBC__ ) && !defined( __UCLIBC__ ) && !defined( __MUSL__ )
     // When using Glibc, display the memory consumed by malloc allocations in use.
     size_t allocatedSize =
 #if __GLIBC__ > 2 || (__GLIBC__ == 2 && __GLIBC_MINOR__ >= 33)

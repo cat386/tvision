@@ -6,7 +6,7 @@
 /*                                                                  */
 /*    This program uses GENPHONE.H and GENPARTS.H to generate forms */
 /*  data files which are used by the TVFORMS demo program. Use      */
-/*  GENFORMS.MAK to create data files for TVFORMS demo.             */
+/*  CMake builds this file into genparts and genphone for TVFORMS.  */
 /*                                                                  */
 /*------------------------------------------------------------------*/
 /*

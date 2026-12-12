@@ -16,7 +16,7 @@
 #if defined( Uses_TKeys ) && !defined( __TKeys )
 #define __TKeys
 
-#if defined( __FLAT__ ) && !defined( __WINDOWS_H )
+#if !defined( __WINDOWS_H )
 #include <tvision/compat/windows/windows.h>
 #endif
 
@@ -26,9 +26,6 @@
 // examine the 'keyCode' field of 'evKeyDown' event records.
 //
 // Not all key combinations can be used in all platforms. In particular:
-//
-// * In 16-bit mode, keystrokes corresponding to the 'additional extended
-//   key codes' are not reported.
 //
 // * Keystrokes corresponding to system shortcuts (e.g. Alt+F4 for 'close
 //   window' in graphical environments) are not reported either.
@@ -111,29 +108,9 @@ const ushort
 // The following constants can be used when examining the 'controlKeyState'
 // field of an 'evKeyDown' event record.
 //
-// Distinguishing between the left and right Shift keys is only supported in
-// 16-bit mode, while distinguishing between the left and right Ctrl and Alt
-// keys is only supported in 32-bit DPMI and on Windows.
-//
-// The kbScrollState, kbNumState, kbCapsState and kbEnhanced flags are only
-// reported on DOS and Windows.
+// Windows can distinguish left and right Ctrl and Alt keys and report the
+// kbScrollState, kbNumState, kbCapsState and kbEnhanced flags.
 
-#if !defined( __FLAT__ )
-    kbLeftShift   = 0x0001,
-    kbRightShift  = 0x0002,
-    kbShift       = kbLeftShift | kbRightShift,
-    kbLeftCtrl    = 0x0004,
-    kbRightCtrl   = 0x0004,
-    kbCtrlShift   = kbLeftCtrl | kbRightCtrl,
-    kbLeftAlt     = 0x0008,
-    kbRightAlt    = 0x0008,
-    kbAltShift    = kbLeftAlt | kbRightAlt,
-    kbScrollState = 0x0010,
-    kbNumState    = 0x0020,
-    kbCapsState   = 0x0040,
-    kbInsState    = 0x0080,
-    kbPaste       = 0x0100;
-#else
     kbLeftShift   = SHIFT_PRESSED,
     kbRightShift  = SHIFT_PRESSED,
     kbShift       = kbLeftShift | kbRightShift,
@@ -149,7 +126,6 @@ const ushort
     kbEnhanced    = ENHANCED_KEY,
     kbInsState    = 0x200,  // Ensure this doesn't overlap above values
     kbPaste       = 0x400;
-#endif
 
 #endif // __TKeys
 

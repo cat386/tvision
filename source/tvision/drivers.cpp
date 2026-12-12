@@ -89,38 +89,6 @@ void TDrawBuffer::moveChar( ushort indent, char c, TColorAttr attr, ushort count
     // * indent + count <= capacity
     // * count > 0
 
-#if !defined( __FLAT__ )
-    _ES = FP_SEG( &data[indent] );
-    _DI = FP_OFF( &data[indent] );
-
-    _CX = count;
-
-I   MOV     AL,c
-I   MOV     AH,[BYTE PTR attr]
-I   CLD
-I   TEST    AL,AL
-I   JZ      __1
-I   TEST    AH,AH
-I   JZ      __3
-I   REP     STOSW
-I   JMP     __4
-
-__1:
-
-I   MOV     AL,AH
-
-__2:
-
-I   INC     DI
-
-__3:
-
-I   STOSB
-I   LOOP    __2
-
-__4:
-    ;
-#else
     TScreenCell *dest = &data[indent];
 
     if (attr != 0)
@@ -136,7 +104,6 @@ __4:
     else
         while (count--)
             (*dest++).character = c;
-#endif
 }
 
 /*------------------------------------------------------------------------*/
@@ -178,76 +145,6 @@ ushort TDrawBuffer::moveCStr( ushort indent, TStringView str, TAttrPair attrs,
     // * maxStrWidth > 0
     // * str.size() > 0
 
-#if !defined( __FLAT__ )
-    // Compute the end pointer here since doing it later would overwrite
-    // registers already in use.
-    TScreenCell _FAR * dataEnd = &data[indent + maxStrWidth];
-
-I   CLD
-I   PUSH    DS
-
-    _DS = FP_SEG( &str[0] );
-    _SI = FP_OFF( &str[0] );
-
-    _ES = FP_SEG( &data[indent] );
-    _DI = FP_OFF( &data[indent] );
-
-    _CX = str.size();
-
-    _BX = attrs;
-    _AH = _BL;
-
-    // Skip 'strIndent' columns in 'str'.
-
-    _DX = strIndent;
-
-__1:
-
-I   TEST    DX,DX
-I   JZ      __4
-I   LODSB
-I   CMP     AL,'~'
-I   JNE     __2
-I   XCHG    AH,BH
-I   JMP     __3
-
-__2:
-
-I   DEC     DX
-
-__3:
-
-I   LOOP    __1
-I   JMP     __7
-
-__4:
-
-    // Copy string.
-
-    _DX = FP_OFF( dataEnd );
-
-I   LODSB
-I   CMP     AL,'~'
-I   JNE     __5
-I   XCHG    AH,BH
-I   JMP     __6
-
-__5:
-
-I   STOSW
-I   CMP     DI,DX
-I   JAE     __7
-
-__6:
-
-I   LOOP    __4
-
-__7:
-
-I   POP     DS
-
-    return (_DI - FP_OFF( &data[indent] ))/sizeof(TScreenCell);
-#else
     size_t i = indent, j = 0, w = 0;
     int toggle = 1;
     TColorAttr curAttr = ((TColorAttr *) &attrs)[0];
@@ -279,7 +176,6 @@ I   POP     DS
                 }
             }
     return i - indent;
-#endif
 }
 
 /*------------------------------------------------------------------------*/
@@ -318,58 +214,13 @@ ushort TDrawBuffer::moveStr( ushort indent, TStringView str, TColorAttr attr,
     // * indent + maxStrWidth <= capacity
     // * maxStrWidth > 0
 
-#if !defined( __FLAT__ )
-    if (strIndent >= str.size())
-        return 0;
-    // * count > 0
-    ushort count = str.size() - strIndent;
-    if (count > maxStrWidth)
-        count = maxStrWidth;
-
-I   CLD
-I   PUSH    DS
-
-    _DS = FP_SEG( &str[strIndent] );
-    _SI = FP_OFF( &str[strIndent] );
-
-    _ES = FP_SEG( &data[indent] );
-    _DI = FP_OFF( &data[indent] );
-
-    _CX = count;
-
-    _AH = attr;
-
-I   TEST    AH, AH
-I   JZ      __2
-
-__1:
-
-I   LODSB
-I   STOSW
-I   LOOP    __1
-I   JMP     __3
-
-__2:
-
-I   MOVSB
-I   INC     DI
-I   LOOP    __2
-
-__3:
-
-I   POP     DS
-
-    return count;
-#else
     TSpan<TScreenCell> dest(data, indent + maxStrWidth);
     if (attr != 0)
         return TText::drawStr(dest, indent, str, strIndent, attr);
     else
         return TText::drawStr(dest, indent, str, strIndent);
-#endif
 }
 
-#if defined( __FLAT__ )
 TDrawBuffer::TDrawBuffer() noexcept
 {
     // Unlike on DOS, the screen's dimensions are arbitrary, so we have to take
@@ -379,17 +230,14 @@ TDrawBuffer::TDrawBuffer() noexcept
     // In addition, we give some room for views that might exceed the screen size.
     capacity = 8 + max(max(TScreen::screenWidth, TScreen::screenHeight), 80);
     data = new TScreenCell[capacity];
-#if !defined( __BORLANDC__ )
     // We cannot leave the buffer uninitialized because, if it ends up being
     // displayed on screen, it may mess up the screen severely.
     memset(data, 0, capacity * sizeof(TScreenCell));
-#endif // __BORLANDC__
 }
 
 TDrawBuffer::~TDrawBuffer()
 {
     delete[] data;
 }
-#endif // __FLAT__
 
 #pragma warn .asc

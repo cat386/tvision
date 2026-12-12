@@ -75,17 +75,6 @@ const ushort arrowCodes[] =
 
 int cstrlen( TStringView text ) noexcept
 {
-#ifdef __BORLANDC__
-    const char _FAR *limit = &text[text.size()];
-    const char _FAR *s = &text[0];
-    int len = 0;
-    while( s < limit )
-        {
-        if( *s++ != '~' )
-            len++;
-        }
-    return len;
-#else
     size_t i = 0, width = 0;
     while (i < text.size())
     {
@@ -95,7 +84,6 @@ int cstrlen( TStringView text ) noexcept
             ++i;
     }
     return width;
-#endif
 }
 
 /*------------------------------------------------------------------------*/

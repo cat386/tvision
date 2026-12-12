@@ -12,9 +12,6 @@
  *
  */
 
-#ifdef __BORLANDC__
-#include <_null.h>
-#else
 
 #ifndef TVISION_COMPAT__NULL_H
 #define TVISION_COMPAT__NULL_H
@@ -22,5 +19,3 @@
 #include <stddef.h>
 
 #endif // TVISION_COMPAT__NULL_H
-
-#endif // __BORLANDC__

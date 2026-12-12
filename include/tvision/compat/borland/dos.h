@@ -12,9 +12,6 @@
  *
  */
 
-#ifdef __BORLANDC__
-#include <dos.h>
-#else
 
 #ifdef TVISION_COMPAT_DOS_INCNEXT
 #undef TVISION_COMPAT_DOS_INCNEXT
@@ -83,5 +80,3 @@ unsigned _dos_findfirst( const char * __path, unsigned __attrib, struct find_t *
 unsigned _dos_findnext( struct find_t *__finfo ) noexcept;
 
 #endif // TVISION_COMPAT_DOS_H
-
-#endif // __BORLANDC__

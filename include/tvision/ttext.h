@@ -48,7 +48,6 @@ public:
     // If the character cannot be converted or 'text' is empty, returns '\0'.
     static char toCodePage(TStringView text) noexcept;
 
-#if !defined(__BORLANDC__)
     // Converts the code page character 'c' into UTF-8. The returned view
     // remains valid until the next call to 'setCodePageTranslation()'.
     static TStringView fromCodePage(char c) noexcept;
@@ -58,7 +57,6 @@ public:
     // If a null pointer is provided, the internal conversion table is reset
     // to the default one.
     static void setCodePageTranslation(const char (*utf8Translation)[256][4]) noexcept;
-#endif // __BORLANDC__
 
     // Returns the length in bytes of a leading substring of 'text' which is
     // 'count' columns wide. If 'text' is less than 'count' columns wide,
@@ -115,7 +113,6 @@ public:
                             TStringView text, size_t &j,
                             TColorAttr attr ) noexcept;
 
-#ifndef __BORLANDC__
     // Variants of the functions above which use a '(TColorAttr &) -> void'
     // callback  to change the color attribute of each cell (rather than
     // setting it to a fixed value).
@@ -160,172 +157,8 @@ private:
     static size_t drawStrExT(TSpan<TScreenCell>, size_t, Text, int, Func &&) noexcept;
     template <class Text, class Func>
     static Boolean drawOneT(TSpan<TScreenCell>, size_t &i, Text, size_t &, Func &&) noexcept;
-#endif // __BORLANDC__
 };
 
-#ifdef __BORLANDC__
-
-inline size_t TText::width(TStringView text)
-{
-    return text.size();
-}
-
-#pragma warn -inl
-
-inline TTextMetrics TText::measure(TStringView text)
-{
-    TTextMetrics metrics = {text.size(), text.size(), text.size()};
-    return metrics;
-}
-
-#pragma warn .inl
-
-inline size_t TText::next(TStringView text)
-{
-    return text.size() ? 1 : 0;
-}
-
-inline Boolean TText::next(TStringView text, size_t &index)
-{
-    if (index < text.size())
-        return ++index, True;
-    return False;
-}
-
-inline Boolean TText::next(TStringView text, size_t &index, size_t &width)
-{
-    if (index < text.size())
-        return ++index, ++width, True;
-    return False;
-}
-
-inline size_t TText::prev(TStringView text, size_t index)
-{
-    return 0 < index && index <= text.size();
-}
-
-inline Boolean TText::equalsIgnoreCase(TStringView a, TStringView b)
-{
-    if (a.size() != b.size())
-        return False;
-    return Boolean( a.empty() || memicmp(a.begin(), b.begin(), a.size()) == 0 );
-}
-
-inline char TText::toCodePage(TStringView text)
-{
-    if (text.empty())
-        return '\0';
-    return text[0];
-}
-
-inline size_t TText::scroll(TStringView text, int count, Boolean)
-{
-    return count > 0 ? min(count, text.size()) : 0;
-}
-
-inline void TText::scroll( TStringView text, int count, Boolean,
-                           size_t &length, size_t &width )
-{
-    length = width = (size_t) scroll(text, count, False);
-}
-
-#pragma warn -inl
-
-inline void TText::drawChar(TSpan<TScreenCell> cells, char c)
-{
-    for (size_t i = 0; i < cells.size(); ++i)
-        cells[i].character = c;
-}
-
-inline void TText::drawChar(TSpan<TScreenCell> cells, char c, TColorAttr attr)
-{
-    for (size_t i = 0; i < cells.size(); ++i)
-        cells[i] = ushort(uchar(c) | (attr << 8));
-}
-
-inline size_t TText::drawStr( TSpan<TScreenCell> cells, size_t indent,
-                              TStringView text, int textIndent )
-{
-    // BCC optimization: avoid using min/substr/subspan and use pointer-range loop.
-    if (indent < cells.size() && textIndent < text.size())
-    {
-        size_t count = cells.size() - indent;
-        if (text.size() < count)
-            count = text.size();
-
-        TScreenCell *dest = &cells[indent];
-        const char *src = &text[textIndent];
-        const char *end = &text[textIndent + count];
-        for (; src != end; ++dest, ++src)
-            *(uchar *)dest = *src;
-
-        return count;
-    }
-    return 0;
-}
-
-inline size_t TText::drawStr( TSpan<TScreenCell> cells, size_t indent,
-                              TStringView text, int textIndent,
-                              TColorAttr attr )
-{
-    // BCC optimization: avoid using min/substr/subspan and use pointer-range loop.
-    if (indent < cells.size() && textIndent < text.size())
-    {
-        size_t count = cells.size() - indent;
-        if (text.size() < count)
-            count = text.size();
-
-        TScreenCell *dest = &cells[indent];
-        const char *src = &text[textIndent];
-        const char *end = &text[textIndent + count];
-        for (; src != end; ++dest, ++src)
-        {
-            ((uchar *) dest)[0] = *src;
-            ((uchar *) dest)[1] = attr;
-        }
-
-        return count;
-    }
-    return 0;
-}
-
-#pragma warn .inl
-
-inline size_t TText::drawStr(TSpan<TScreenCell> cells, TStringView text)
-{
-    return drawStr(cells, 0, text, 0);
-}
-
-inline size_t TText::drawStr( TSpan<TScreenCell> cells, TStringView text,
-                              TColorAttr attr )
-{
-    return drawStr(cells, 0, text, 0, attr);
-}
-
-inline Boolean TText::drawOne( TSpan<TScreenCell> cells, size_t &i,
-                               TStringView text, size_t &j )
-{
-    if (i < cells.size() && j < text.size())
-    {
-        cells[i++].character = text[j++];
-        return True;
-    }
-    return False;
-}
-
-inline Boolean TText::drawOne( TSpan<TScreenCell> cells, size_t &i,
-                               TStringView text, size_t &j,
-                               TColorAttr attr )
-{
-    if (i < cells.size() && j < text.size())
-    {
-        cells[i++] = ushort(uchar(text[j++]) | (attr << 8));
-        return True;
-    }
-    return False;
-}
-
-#else
 
 inline Boolean TText::next(TStringView text, size_t &index) noexcept
 {
@@ -519,6 +352,5 @@ inline Boolean TText::drawOneT( TSpan<TScreenCell> cells, size_t &i,
     return result.length != 0;
 }
 
-#endif // __BORLANDC__
 
 #endif // Uses_TText

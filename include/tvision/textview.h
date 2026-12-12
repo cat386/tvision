@@ -13,23 +13,11 @@
  *
  */
 
-#if defined( __BORLANDC__ )
-#pragma option -Vo-
-#endif
-#if defined( __BCOPT__ ) && !defined (__FLAT__)
-#pragma option -po-
-#endif
 
 #if defined( Uses_TTextDevice ) && !defined( __TTextDevice )
 #define __TTextDevice
 
 #include <tvision/compat/borland/iostream.h>
-#if defined( __BORLANDC__ )
-#pragma option -Vo-
-#endif
-#if defined( __BCOPT__ ) && !defined (__FLAT__)
-#pragma option -po-
-#endif
 
 class _FAR TRect;
 class _FAR TScrollBar;
@@ -49,9 +37,7 @@ public:
 
 protected:
 
-#if !defined( __BORLANDC__ )
     virtual std::streamsize xsputn(const char *s, std::streamsize count);
-#endif
 
 };
 
@@ -100,12 +86,6 @@ protected:
 #define __otstream
 
 #include <tvision/compat/borland/iostream.h>
-#if defined( __BORLANDC__ )
-#pragma option -Vo-
-#endif
-#if defined( __BCOPT__ ) && !defined (__FLAT__)
-#pragma option -po-
-#endif
 
 
 class otstream : public ostream
@@ -118,11 +98,4 @@ public:
 };
 
 
-#endif
-
-#if defined( __BORLANDC__ )
-#pragma option -Vo.
-#endif
-#if defined( __BCOPT__ ) && !defined (__FLAT__)
-#pragma option -po.
 #endif

@@ -19,7 +19,6 @@ THardwareInfo::THardwareInfo() noexcept
 {
     using namespace tvision;
     platf = &Platform::getInstance();
-    pendingEvent = 0;
     alwaysFlush = getEnv<int>("TVISION_MAX_FPS", 0) < 0;
 }
 

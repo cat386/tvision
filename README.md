@@ -27,7 +27,6 @@ The original location of this project is https://github.com/magiblot/tvision.
     * [Unix/Linux](#build-linux)
     * [Windows (MSVC)](#build-msvc)
     * [Windows (MinGW)](#build-mingw)
-    * [Windows/DOS (Borland C++)](#build-borland)
     * [Vcpkg](#build-vcpkg)
     * [Turbo Vision as a CMake dependency](#build-cmake)
 * [Features](#features)
@@ -61,6 +60,10 @@ Turbo Vision does not excel at any of those, but it certainly overcomes many of 
 You can get started with the [Turbo Vision For C++ User's Guide](https://archive.org/details/BorlandTurboVisionForCUserSGuide/mode/1up), and look at the sample applications [`hello`](https://github.com/magiblot/tvision/blob/master/hello.cpp), [`tvdemo`](https://github.com/magiblot/tvision/tree/master/examples/tvdemo) and [`tvedit`](https://github.com/magiblot/tvision/tree/master/examples/tvedit). Once you grasp the basics,
 I suggest you take a look at the [Turbo Vision 2.0 Programming Guide](https://archive.org/details/bitsavers_borlandTurrogrammingGuide1992_25707423), which is, in my opinion, more intuitive and easier to understand, despite using Pascal. By then you will probably be interested in the [`palette`](https://github.com/magiblot/tvision/tree/master/examples/palette) example, which contains a detailed description of how palettes are used.
 
+The [`tvwidgets` example](examples/tvwidgets/README.md) demonstrates the controls, layouts, data views and terminal in [`<tvision/widgets.h>`](include/tvision/widgets.h).
+
+On Windows, the [TVision build app](project/build-tvision.md) builds the library and examples in separate Debug and Release directories.
+
 Don't forget to check out the <a href="#features">features</a> and <a href="#apichanges">API changes</a> sections as well.
 
 <div id="downloads"></div>
@@ -72,11 +75,9 @@ This project has no stable releases for the time being. If you are a developer, 
 If you just want to test the demo applications:
 
 * Unix systems: you'll have to build Turbo Vision yourself. You may follow the [build instructions](#build-linux) below.
-* Windows/DOS: you can find up-to-date binaries in the [Actions](https://github.com/magiblot/tvision/actions?query=branch:master+event:push) section. Click on the first successful workflow (with a green tick) in the list. At the bottom of the workflow page, as long as you have logged in to GitHub, you'll find an *Artifacts* section with the following files:
+* Windows: you can find up-to-date binaries in the [Actions](https://github.com/magiblot/tvision/actions?query=branch:master+event:push) section. Click on the first successful workflow (with a green tick) in the list. At the bottom of the workflow page, as long as you have logged in to GitHub, you'll find an *Artifacts* section with the following files:
     * `examples-x86.zip`: 32-bit executables built with MSVC. Windows Vista or later required.
     * `examples-x64.zip`: 64-bit executables built with MSVC. x64 Windows Vista or later required.
-    * `examples-dos.zip`: 16-bit DOS executables built with Borland C++. No Unicode support.
-    * `examples-dpmi32.zip`: 32-bit Windows/DOS executables built with Borland C++. No Unicode support.
 
 ## Build environment
 
@@ -186,40 +187,6 @@ If you wish to link an application against Turbo Vision, simply add `-L./build/l
 
 Turbo Vision applications can run on Windows XP or newer, if your compiler supports it.
 
-<div id="build-borland"></div>
-
-### Windows/DOS (Borland C++)
-
-Turbo Vision can still be built either as a DOS or Windows library with Borland C++. Obviously, there is no Unicode support here.
-
-I can confirm the build process works with:
-
-* Borland C++ 4.52 with the Borland PowerPack for DOS.
-* Turbo Assembler 4.0.
-
-You may face different problems depending on your build environment. For instance, Turbo Assembler needs a patch to work under Windows 95. On Windows XP everything seems to work fine. On Windows 10, MAKE may emit the error `Fatal: Command arguments too long`, which can be fixed by upgrading MAKE to the one bundled with Borland C++ 5.x.
-
-Yes, this works on 64-bit Windows 10. What won't work is the Borland C++ installer, which is a 16-bit application. You will have to run it on another environment or try your luck with [winevdm](https://github.com/otya128/winevdm).
-
-A Borland Makefile can be found in the `project` directory. Build can be done by doing:
-
-```sh
-cd project
-make.exe <options>
-```
-
-Where `<options>` can be:
-
-* `-DDOS32` for 32-bit DPMI applications (which still work on 64-bit Windows).
-* `-DWIN32` for 32-bit native Win32 applications (not possible for TVDEMO, which relies on `farcoreleft()` and other antiquities).
-* `-DDEBUG` to build debug versions of the application and the library.
-* `-DTVDEBUG` to link the applications with the debug version of the library.
-* `-DOVERLAY`, `-DALIGNMENT={2,4}`, `-DEXCEPTION`, `-DNO_STREAMABLE`, `-DNOTASM` for things I have nave never used but appeared in the original makefiles.
-
-This will compile the library into a `LIB` directory next to `project`, and will compile executables for the demo applications in their respective `examples/*` directories.
-
-I'm sorry, the root makefile assumes it is executed from the `project` directory. You can still run the original makefiles directly (in `source/tvision` and `examples/*`) if you want to use different settings.
-
 <div id="build-vcpkg"></div>
 
 ### Vcpkg
@@ -238,7 +205,7 @@ The `tvision` port in vcpkg is kept up to date by Microsoft team members and com
 
 <div id="build-cmake"></div>
 
-### Turbo Vision as a CMake dependency (not Borland C++)
+### Turbo Vision as a CMake dependency
 
 If you choose the CMake build system for your application, there are two main ways to link against Turbo Vision:
 
@@ -285,7 +252,7 @@ In either case, `<tvision/tv.h>` will be available in your application's include
 
 ## Features
 
-### Modern platforms (not Borland C++)
+### Modern platforms
 
 * UTF-8 support. You can try it out in the `tvedit` application.
 * 24-bit color support (up from the original 16 colors).
@@ -334,9 +301,6 @@ The following environment variables are also taken into account:
 
 * Only compatible with the Win32 Console API. On terminal emulators that don't support this, Turbo Vision will automatically pop up a separate console window.
 * Applications fit the console window size instead of the buffer size (no scrollbars are visible) and the console buffer is restored when exiting or suspending Turbo Vision.
-
-The following are not available when compiling with Borland C++:
-
 * The console's code page is set to UTF-8 on startup and restored on exit.
 * Microsoft's C runtime functions are set automatically to UTF-8 mode, so you as a developer don't need to use the `wchar_t` variants.
 * If the console crashes, a new one is allocated automatically.
@@ -467,8 +431,6 @@ The Turbo Vision API has been extended to allow receiving Unicode input and disp
 * It is compatible with already present data types (`char *`), so it does not require intrusive modifications to existing code.
 * It is the same encoding used for terminal I/O, so redundant conversions are avoided.
 * Several other advantages enumerated in the [UTF-8 Everywhere Manifesto](http://utf8everywhere.org/).
-
-Note that when built with Borland C++, Turbo Vision does not support Unicode. However, this does not affect the way Turbo Vision applications are written, since the API extensions are designed to allow for encoding-agnostic code.
 
 ## Reading Unicode input
 
@@ -620,8 +582,6 @@ Returns the displayed length of `s` according to the aforementioned rules, disca
 int strwidth(TStringView s); // New
 ```
 Returns the displayed length of `s`.
-
-On Borland C++, these methods assume a single-byte encoding and all characters being one column wide. This makes it possible to write encoding-agnostic `draw()` and `handleEvent()` methods that work on both platforms without a single `#ifdef`.
 
 The functions above are implemented using the functions from the `TText` namespace, another API extension. You will have to use them directly if you want to fill `TScreenCell` objects with text manually or to use a custom code page translation table. To give an example, below are some of the `TText` functions. You can find all of them with complete descriptions in `<tvision/ttext.h>`.
 
@@ -873,7 +833,7 @@ For example: color support varies among terminals. If the programmer uses a colo
 |![mpv-shot0003](https://user-images.githubusercontent.com/20713561/111095334-7bb6aa00-853d-11eb-9a3f-e7decc0bac7d.png)|![mpv-shot0004](https://user-images.githubusercontent.com/20713561/111095335-7bb6aa00-853d-11eb-9098-38d6f6c3c1da.png)|
 
 Extended color support basically comes down to the following:
-* Turbo Vision has originally used [BIOS color attributes](https://en.wikipedia.org/wiki/BIOS_color_attributes) stored in an `uchar`. `ushort` is used to represent attribute pairs. This is still the case when using Borland C++.
+* Turbo Vision has originally used [BIOS color attributes](https://en.wikipedia.org/wiki/BIOS_color_attributes) stored in an `uchar`. `ushort` is used to represent attribute pairs.
 * In modern platforms a new type `TColorAttr` has been added which replaces `uchar`. It specifies a foreground and background color and a style. Colors can be specified in different formats (BIOS color attributes, 24-bit RGB...). Styles are the typical ones (bold, italic, underline...). There's also `TAttrPair`, which replaces `ushort`.
 * `TDrawBuffer`'s methods, which used to take `uchar` or `ushort` parameters to specify color attributes, now take `TColorAttr` or `TAttrPair`.
 * `TPalette`, which used to contain an array of `uchar`, now contains an array of `TColorAttr`. The `TView::mapColor` method also returns `TColorAttr` instead of `uchar`.
@@ -1162,27 +1122,14 @@ TColorAttr TMyScrollBar::mapColor(uchar index)
 
 ## Backward-compatibility of color types
 
-The types defined previously represent concepts that are also important when developing for Borland C++:
+Legacy code used `uchar` for BIOS attributes and `ushort` for pairs of them. Modern `TColorAttr` and `TAttrPair` can represent these values and convert implicitly to and from the legacy types.
 
-| Concept | Layout in Borland C++ | Layout in modern platforms |
-|:-:|:-:|:-:|
-| Color Attribute | `uchar`. A BIOS color attribute. | `struct TColorAttr`. |
-| Color | A 4-bit number. | `class TColor`. |
-| Attribute Pair | `ushort`. An attribute in each byte. | `class TAttrPair`. |
+A `TColorAttr` initialized with `uchar` represents a BIOS color attribute. When converting back to `uchar`, the following happens:
 
-One of this project's key principles is that the API should be used in the same way both in Borland C++ and modern platforms, that is to say, without the need for `#ifdef`s. Another principle is that legacy code should compile out-of-the-box, and adapting it to the new features should increase complexity as little as possible.
+* If both the foreground and background are BIOS colors, and no style flags have been set, the resulting `uchar` represents the same BIOS color attribute contained in the `TColorAttr` (as in the code above).
+* Otherwise, the conversion results in a color attribute that stands out, i.e. white on magenta, meaning that the programmer should consider replacing `uchar`/`ushort` with `TColorAttr`/`TAttrPair` if they intend to support the extended color attributes.
 
-Backward-compatibility is accomplished in the following way:
-
-* In Borland C++, `TColorAttr` and `TAttrPair` are `typedef`'d to `uchar` and `ushort`, respectively.
-* In modern platforms, `TColorAttr` and `TAttrPair` can be used in place of `uchar` and `ushort`, respectively, since they are able to hold any value that fits into them and can be casted implicitly into/from them.
-
-    A `TColorAttr` initialized with `uchar` represents a BIOS color attribute. When converting back to `uchar`, the following happens:
-
-    * If both the foreground and background are BIOS colors, and no style flags have been set, the resulting `uchar` represents the same BIOS color attribute contained in the `TColorAttr` (as in the code above).
-    * Otherwise, the conversion results in a color attribute that stands out, i.e. white on magenta, meaning that the programmer should consider replacing `uchar`/`ushort` with `TColorAttr`/`TAttrPair` if they intend to support the extended color attributes.
-
-    The same goes for `TAttrPair` and `ushort`, considering that it is composed of two `TColorAttr`.
+The same goes for `TAttrPair` and `ushort`, considering that it is composed of two `TColorAttr`.
 
 A use case of backward-compatibility within Turbo Vision itself is the `TPalette` class, core of the palette system. In its original design, it used a single data type (`uchar`) to represent different things: array length, palette indices or color attributes.
 

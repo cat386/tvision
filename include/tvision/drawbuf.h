@@ -14,12 +14,6 @@
  *
  */
 
-#if defined( __BORLANDC__ )
-#pragma option -Vo-
-#endif
-#if defined( __BCOPT__ ) && !defined (__FLAT__)
-#pragma option -po-
-#endif
 
 #if defined( Uses_TDrawBuffer ) && !defined( __TDrawBuffer )
 #define __TDrawBuffer
@@ -43,20 +37,13 @@ public:
     void putAttribute( ushort indent, TColorAttr attr ) noexcept;
     void putChar( ushort indent, uchar c ) noexcept;
 
-#if defined( __FLAT__ )
     TDrawBuffer() noexcept;
     ~TDrawBuffer();
-#endif
 
 protected:
 
-#if defined( __FLAT__ )
     TScreenCell *data;
     size_t capacity;
-#else
-    TScreenCell data[maxViewWidth];
-    enum { capacity = maxViewWidth };
-#endif
 
 };
 
@@ -73,10 +60,3 @@ inline void TDrawBuffer::putChar( ushort indent, uchar c ) noexcept
 }
 
 #endif  // Uses_TDrawBuffer
-
-#if defined( __BORLANDC__ )
-#pragma option -Vo.
-#endif
-#if defined( __BCOPT__ ) && !defined (__FLAT__)
-#pragma option -po.
-#endif

@@ -1,6 +1,3 @@
-#ifdef __BORLANDC__
-#include <iostream.h>
-#else
 
 #ifndef TVISION_COMPAT_IOSTREAM_H
 #define TVISION_COMPAT_IOSTREAM_H
@@ -24,5 +21,3 @@ using std::streamoff;
 using std::streampos;
 
 #endif // TVISION_COMPAT_IOSTREAM_H
-
-#endif // __BORLANDC__

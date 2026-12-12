@@ -18,12 +18,6 @@
  *
  */
 
-#if defined( __BORLANDC__ )
-#pragma option -Vo-
-#endif
-#if defined( __BCOPT__ ) && !defined (__FLAT__)
-#pragma option -po-
-#endif
 
 #if defined( Uses_TObject ) && !defined( __TObject )
 #define __TObject
@@ -143,10 +137,3 @@ private:
 };
 
 #endif  // Uses_TNSSortedCollection
-
-#if defined( __BORLANDC__ )
-#pragma option -Vo.
-#endif
-#if defined( __BCOPT__ ) && !defined (__FLAT__)
-#pragma option -po.
-#endif

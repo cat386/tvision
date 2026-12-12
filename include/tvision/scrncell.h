@@ -9,39 +9,6 @@
 #ifndef TVISION_SCRNCELL_H
 #define TVISION_SCRNCELL_H
 
-#if defined( __BORLANDC__ )
-
-// Struct that replicates the memory layout of a DOS text mode screen cell,
-// with optimized custom operators for converting to and from unsigned short.
-
-struct TScreenCell
-{
-    char character;
-    TColorAttr attribute;
-
-    TScreenCell& operator=(const TScreenCell &other);
-    TScreenCell& operator=(ushort value);
-    operator ushort() const;
-};
-
-inline TScreenCell& TScreenCell::operator=(const TScreenCell &other)
-{
-    (ushort &) *this = (const ushort &) other;
-    return *this;
-}
-
-inline TScreenCell& TScreenCell::operator=(ushort value)
-{
-    (ushort &) *this = value;
-    return *this;
-}
-
-inline TScreenCell::operator ushort() const
-{
-    return (const ushort &) *this;
-}
-
-#else
 
 /*-------------------------------------------------------------------------*/
 /*                                                                         */
@@ -265,6 +232,5 @@ inline bool TScreenCell::operator!=(const TScreenCell &other) const
     return !(*this == other);
 }
 
-#endif // __BORLANDC__
 
 #endif // TVISION_SCRNCELL_H

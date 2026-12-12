@@ -10,9 +10,6 @@
 
 #include <stdio.h>
 
-#if defined( __BORLANDC__ )
-#define va_copy(dst, src) ((void) ((dst) = (src)))
-#endif // __BORLANDC__
 
 /*------------------------------------------------------------------------*/
 /*                                                                        */

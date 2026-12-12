@@ -14,12 +14,6 @@
  *
  */
 
-#if defined( __BORLANDC__ )
-#pragma option -Vo-
-#endif
-#if defined( __BCOPT__ ) && !defined (__FLAT__)
-#pragma option -po-
-#endif
 
 #if !defined( __COMMAND_CODES )
 #define __COMMAND_CODES
@@ -293,14 +287,12 @@ class TPalette
 public:
 
     TPalette( const char *, ushort ) noexcept;
-#if !defined( __BORLANDC__ )
     TPalette( const TColorAttr *, ushort ) noexcept;
     template <size_t N>
     TPalette( const TColorAttr (&array) [N] ) noexcept :
         TPalette(array, (ushort) N)
     {
     }
-#endif
     TPalette( const TPalette& ) noexcept;
     ~TPalette();
 
@@ -446,10 +438,8 @@ public:
     void writeLine( short x, short y, short w, short h, const TDrawBuffer& b ) noexcept;
     void writeLine( short x, short y, short w, short h, const void _FAR *b ) noexcept;
     void writeStr( short x, short y, const char *str, uchar color ) noexcept;
-#ifndef __BORLANDC__
     void writeBuf(  short x, short y, short w, short h, const TScreenCell *b ) noexcept;
     void writeLine( short x, short y, short w, short h, const TScreenCell *b ) noexcept;
-#endif
 
     TPoint size;
     ushort options;
@@ -461,9 +451,7 @@ public:
     uchar dragMode;
     ushort helpCtx;
     static Boolean _NEAR commandSetChanged;
-#ifndef GENINC
     static TCommandSet _NEAR curCommandSet;
-#endif
     TGroup *owner;
 
     static Boolean _NEAR showMarkers;
@@ -483,9 +471,7 @@ private:
     void change( uchar, TPoint delta, TPoint& p, TPoint& s, ushort ctrlState ) noexcept;
     static void writeView( write_args );
     void writeView( short x, short y, short count, const void _FAR* b ) noexcept;
-#ifndef __BORLANDC__
     void writeView( short x, short y, short count, const TScreenCell* b ) noexcept;
-#endif
 
     TPoint resizeBalance;
 
@@ -1051,10 +1037,3 @@ inline opstream& operator << ( opstream& os, TWindow* cl )
     { return os << (TStreamable *)cl; }
 
 #endif  // Uses_TWindow
-
-#if defined( __BORLANDC__ )
-#pragma option -Vo.
-#endif
-#if defined( __BCOPT__ ) && !defined (__FLAT__)
-#pragma option -po.
-#endif

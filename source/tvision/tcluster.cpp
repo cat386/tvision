@@ -397,36 +397,6 @@ int TCluster::row( int item )
 
 Boolean TCluster::buttonState(int item)
 {
-#if !defined(__FLAT__)
-    ushort maskLo = enableMask & 0xffff;
-    ushort maskHi = enableMask >> 16;
-
-asm     {
-        XOR     AL,AL
-        MOV     CX,item
-        CMP     CX,31
-        JA      __3
-        MOV     AX,1
-        XOR     DX,DX
-        JCXZ    __2
-        }
-__1:
-asm     {
-        SHL     AX,1
-        RCL     DX,1
-        LOOP    __1
-        }
-__2:
-asm     {
-        AND     AX,maskLo
-        AND     DX,maskHi
-        OR      AX,DX
-        JZ      __3
-        MOV     AL,1
-        }
-__3:
-    return Boolean(_AL);
-#else
     if (item < 32)
     {
         uint32_t mask = 1;
@@ -441,7 +411,6 @@ __3:
     }
     else
         return False;
-#endif
 }
 
 

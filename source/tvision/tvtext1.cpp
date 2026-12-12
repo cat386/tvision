@@ -32,25 +32,7 @@
 
 static unsigned getCodePage() noexcept
 {
-#if defined( __BORLANDC__ )
-#if !defined(__FLAT__)
-    //  get version number, in the form of a normal number
-    unsigned ver = (_version >> 8) | (_version << 8);
-    if( ver < 0x30C )
-        return 437; // United States code page, for all versions before 3.3
-
-#if defined( __FLAT__ )
-    Regs r; r.rDS.w.wl = r.rES.w.wl = -1;
-#endif
-
-    _AX = 0x6601;   // get code page
-    _genInt( 0x21 );
-
-#endif
-    return _BX;
-#else
     return 437;
-#endif
 }
 
 void TDisplay::updateIntlChars() noexcept

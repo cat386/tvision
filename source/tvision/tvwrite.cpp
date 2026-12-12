@@ -19,9 +19,6 @@
 #define Uses_TText
 #include <tvision/tv.h>
 
-#if !defined( __FLAT__ )
-#error The 16-bit version of this file is in TVWRITE.ASM
-#else
 
 #include <string.h>
 #include <stdlib.h>
@@ -43,10 +40,6 @@ struct TVWrite {
     void L30( TView * ) noexcept;
     void L40( TView * ) noexcept;
     void L50( TGroup * ) noexcept;
-#ifdef __BORLANDC__
-    void copyShort( TScreenCell *, const TScreenCell * );
-    void copyShort2CharInfo( CHAR_INFO *, const TScreenCell * );
-#else
     void copyCell( TScreenCell *, const TScreenCell * ) noexcept;
     void copyShort2Cell( TScreenCell *, const ushort * ) noexcept;
 
@@ -56,19 +49,9 @@ struct TVWrite {
         bufIsShort(b)
     {
     }
-#endif
 
     static TColorAttr applyShadow(TColorAttr attr) noexcept
     {
-#ifdef __BORLANDC__
-        // Because we can't know if the cell has already been shadowed,
-        // we compare against the shadow attributes. This may yield some false positives.
-        TColorAttr shadowAttrInv = (shadowAttr << 4) | (shadowAttr >> 4);
-        if (attr == shadowAttr || attr == shadowAttrInv)
-            return attr;
-        else
-            return attr & 0xF0 ? shadowAttr : shadowAttrInv;
-#else
         // Here TColorAttr is a struct, so we use a dedicated style flag
         // to determine whether the shadow has been applied.
         auto style = attr.getStyle();
@@ -82,7 +65,6 @@ struct TVWrite {
             attr.setStyle(style | slWindowShadow);
         }
         return attr;
-#endif
     }
 
 };
@@ -92,12 +74,10 @@ void TView::writeView( short x, short y, short count, const void _FAR* b ) noexc
     TVWrite().L0(this, x, y, count, b);
 }
 
-#ifndef __BORLANDC__
 void TView::writeView( short x, short y, short count, const TScreenCell* b ) noexcept
 {
     TVWrite(false).L0(this, x, y, count, b);
 }
-#endif
 
 void TVWrite::L0( TView *dest, short x, short y, short count, const void _FAR* b ) noexcept
 {
@@ -219,20 +199,6 @@ void TVWrite::L40( TView *dest ) noexcept
 
 void TVWrite::L50( TGroup *owner ) noexcept
 {
-#ifdef __BORLANDC__
-    const TScreenCell *src = &((const TScreenCell *) Buffer)[X - wOffset];
-    if (owner->buffer != TScreen::screenBuffer)
-    {
-        TScreenCell *dst = &owner->buffer[Y*owner->size.x + X];
-        copyShort(dst, src);
-    }
-    else
-    {
-        CHAR_INFO *dst = &((CHAR_INFO *) owner->buffer)[Y*owner->size.x + X];
-        copyShort2CharInfo(dst, src);
-        THardwareInfo::screenWrite(X, Y, dst, Count - X);
-    }
-#else
     TScreenCell *dst = &owner->buffer[Y*owner->size.x + X];
     if (bufIsShort)
     {
@@ -246,49 +212,8 @@ void TVWrite::L50( TGroup *owner ) noexcept
     }
     if (owner->buffer == TScreen::screenBuffer)
         THardwareInfo::screenWrite(X, Y, dst, Count - X);
-#endif // __BORLANDC__
 }
 
-#ifdef __BORLANDC__
-// On Windows and DOS, Turbo Vision stores a byte of text and a byte of
-// attributes for every cell. On Windows, all TGroup buffers follow this schema
-// except the topmost one, which interfaces with the Win32 Console API.
-
-void TVWrite::copyShort( TScreenCell *dst, const TScreenCell *src )
-{
-    int i;
-    if (edx == 0)
-        memcpy(dst, src, 2*(Count - X));
-    else
-    {
-        for (i = 0; i < Count - X; ++i)
-        {
-            dst[i].character = src[i].character;
-            dst[i].attribute = applyShadow(src[i].attribute);
-        }
-    }
-}
-
-void TVWrite::copyShort2CharInfo( CHAR_INFO *dst, const TScreenCell *src )
-{
-    int i;
-    if (edx == 0)
-        // Expand character/attribute pair
-        for (i = 0; i < Count - X; ++i)
-        {
-            dst[i].Char.AsciiChar = src[i].character;
-            dst[i].Attributes = src[i].attribute;
-        }
-    else
-        // Mix in shadow attribute
-        for (i = 0; i < Count - X; ++i)
-        {
-            dst[i].Char.AsciiChar = src[i].character;
-            dst[i].Attributes = applyShadow(src[i].attribute);
-        }
-}
-
-#else
 void TVWrite::copyCell(TScreenCell *dst, const TScreenCell *src) noexcept
 {
     int i;
@@ -331,7 +256,6 @@ void TView::writeBuf( short x, short y, short w, short h, const TScreenCell* b )
     }
 }
 
-#endif // __BORLANDC__
 
 void TView::writeBuf( short x, short y, short w, short h, const void _FAR* b ) noexcept
 {
@@ -363,7 +287,6 @@ void TView::writeLine( short x, short y, short w, short h, const void _FAR *b ) 
     }
 }
 
-#ifndef __BORLANDC__
 void TView::writeLine( short x, short y, short w, short h, const TScreenCell *b ) noexcept
 {
     while (h-- > 0)
@@ -371,7 +294,6 @@ void TView::writeLine( short x, short y, short w, short h, const TScreenCell *b 
         writeView(x, y++, w, b);
     }
 }
-#endif
 
 void TView::writeStr( short x, short y, const char *str, uchar color ) noexcept
 {
@@ -387,5 +309,3 @@ void TView::writeStr( short x, short y, const char *str, uchar color ) noexcept
         writeView(x, y, count, buf);
     }
 }
-
-#endif // __FLAT__
